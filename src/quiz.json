@@ -1,0 +1,142 @@
+{
+  "code": "H2S",
+  "name": "Waterstofsulfide",
+  "summary": "Van onbetrouwbare geur tot veilig vluchten",
+  "photoAlt": "Windzak bij een industriële tank",
+  "sources": [
+    [
+      "ILO/WHO · ICSC 0165",
+      "https://inchem.org/documents/icsc/icsc/eics0165.htm"
+    ],
+    [
+      "OSHA · H₂S op de werkplek",
+      "https://www.osha.gov/hydrogen-sulfide"
+    ]
+  ],
+  "questions": [
+    {
+      "type": "single",
+      "prompt": "Welke geur kan waterstofsulfide hebben?",
+      "options": [
+        "Een scherpe geur van chloor.",
+        "De geur van rotte eieren.",
+        "De geur van bittere amandelen."
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": "H₂S kan naar rotte eieren ruiken. Die geur biedt geen betrouwbare waarschuwing.",
+      "id": 1,
+      "level": "Basis"
+    },
+    {
+      "type": "single",
+      "prompt": "Bij een put ruik je eerst rotte eieren. Even later is de geur weg. Wat kan er aan de hand zijn?",
+      "options": [
+        "De concentratie is altijd onder de grenswaarde gezakt.",
+        "Het gas is uit de put weggewaaid.",
+        "Je kunt H₂S niet meer ruiken terwijl het er nog is."
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": "H₂S kan je reuk snel uitschakelen. Behandel de situatie volgens de alarmprocedure en vertrouw op voorgeschreven detectie.",
+      "id": 2,
+      "level": "Verdieping"
+    },
+    {
+      "type": "single",
+      "prompt": "Waar kan H₂S zich bij slechte ventilatie ophopen?",
+      "options": [
+        "In een laaggelegen put.",
+        "Alleen hoog boven een installatie.",
+        "Alleen buiten."
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": "H₂S is zwaarder dan lucht. Lage en besloten plekken kunnen extra riskant zijn.",
+      "id": 3,
+      "level": "Basis"
+    },
+    {
+      "type": "multi",
+      "prompt": "Je persoonlijke H₂S-meter alarmeert én het locatiealarm klinkt. Welke twee acties schrijft de instructie voor?",
+      "options": [
+        "Met het voorgeschreven vluchtmiddel op direct de zone verlaten.",
+        "Zelf vaststellen welke installatie lekt.",
+        "Naar de aangewezen verzamelplaats gaan en je daar melden.",
+        "Eerst naar een collega lopen om de meterstand te vergelijken."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": "Bij beide alarmen vlucht je met het voorgeschreven vluchtmiddel naar de aangewezen verzamelplaats. Volg het bedrijfsnoodplan.",
+      "id": 4,
+      "level": "Verdieping"
+    },
+    {
+      "type": "single",
+      "prompt": "Welke uitrusting is volgens de instructie verplicht in een H₂S-zone?",
+      "options": [
+        "Een zuurstofmeter en een veiligheidsbril.",
+        "Een persoonlijke H₂S-detector en het voorgeschreven vluchtmiddel.",
+        "Alleen een vluchtmiddel."
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": "Controleer je persoonlijke H₂S-detector vóór het werk en draag het voorgeschreven vluchtmiddel.",
+      "id": 5,
+      "level": "Basis"
+    },
+    {
+      "type": "single",
+      "prompt": "Een medewerker zakt bij een tankopening ineens in elkaar. Je vermoedt H₂S. Wat doe je?",
+      "options": [
+        "Je loopt tot vlak bij hem om te meten.",
+        "Je betreedt de zone met het vluchtmiddel om hem weg te slepen.",
+        "Je blijft uit de zone en alarmeert vanaf een veilige plek de hulpverleners."
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": "H₂S kan mensen snel uitschakelen. Ook onbeschermde redders lopen gevaar. Geef de exacte locatie door.",
+      "id": 6,
+      "level": "Verdieping"
+    },
+    {
+      "type": "single",
+      "prompt": "Kun je na een mislukte bumptest met de H₂S-meter de zone ingaan?",
+      "options": [
+        "Nee. Gebruik deze meter niet en meld het.",
+        "Ja, als de meter nul aangeeft.",
+        "Ja, als een collega de meter eerder vandaag aan had."
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": "De bumptest controleert of sensor en alarmen reageren. Een mislukte test betekent dat je deze meter niet gebruikt.",
+      "id": 7,
+      "level": "Basis"
+    },
+    {
+      "type": "order",
+      "prompt": "Er klinkt plotclear. Je bent in de werkzone en je persoonlijke detector alarmeert niet. Zet de stappen uit de locatie-instructie in volgorde.",
+      "options": [
+        "Hervat het werk pas nadat de werkvergunning opnieuw is vrijgegeven.",
+        "Meld je op de aangewezen verzamelplaats.",
+        "Stop direct en verlaat het bedreigde gebied via de veilige route."
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "feedback": "Bij plotclear stop je en ga je naar de aangewezen verzamelplaats. Meld je daar. Werkhervatting vraagt om vrijgave volgens de locatieprocedure.",
+      "id": 8,
+      "level": "Verdieping"
+    }
+  ]
+}
