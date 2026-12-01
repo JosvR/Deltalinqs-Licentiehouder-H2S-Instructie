@@ -19,12 +19,12 @@
       "prompt": "Welke eigenschappen en gevaren horen bij H₂S? Vink alle juiste uitspraken aan.",
       "options": [
         "De stof zelf is brandbaar.",
-        "Het gas of de damp kan met lucht een explosief mengsel vormen.",
-        "De stof heeft een geur die mensen soms kunnen waarnemen.",
-        "De stof kan door inademing in je lichaam komen.",
-        "De stof kan bij huidcontact in relevante mate via de huid in je lichaam komen.",
-        "De stof kan diepe chemische brandwonden veroorzaken waarbij de pijn pas uren later begint.",
-        "De stof bindt aan hemoglobine en belemmert zo het zuurstoftransport in het bloed."
+        "Kan met lucht een explosief mengsel vormen.",
+        "Je kunt de stof soms ruiken.",
+        "Kan door inademing in je lichaam komen.",
+        "Kan in gevaarlijke hoeveelheden via de huid worden opgenomen.",
+        "Kan diepe brandwonden veroorzaken waarbij de pijn pas uren later begint.",
+        "Bindt aan hemoglobine, waardoor het bloed minder zuurstof naar de organen kan vervoeren."
       ],
       "correct": [
         0,
@@ -38,11 +38,11 @@
     },
     {
       "type": "single",
-      "prompt": "Bij een put ruik je eerst rotte eieren. Even later is de geur weg. Wat kan er aan de hand zijn?",
+      "prompt": "Bij een put ruik je eerst rotte eieren. Even later is de geur weg. Waarom kun je hieruit niet afleiden dat het veilig is?",
       "options": [
-        "De concentratie is altijd onder de grenswaarde gezakt.",
-        "Het gas is uit de put weggewaaid.",
-        "Je kunt H₂S niet meer ruiken terwijl het er nog is."
+        "De ventilatie heeft de H₂S-concentratie onder de grenswaarde gebracht.",
+        "De geurbron is verplaatst doordat de wind over de put is gedraaid.",
+        "Je reuk kan zijn uitgevallen terwijl er nog H₂S is."
       ],
       "correct": [
         2
@@ -53,11 +53,11 @@
     },
     {
       "type": "single",
-      "prompt": "Waar kan H₂S zich bij slechte ventilatie ophopen?",
+      "prompt": "Op welke werkplek is het risico op ophoping van H₂S het grootst?",
       "options": [
-        "In een laaggelegen put.",
-        "Alleen hoog boven een installatie.",
-        "Alleen buiten."
+        "In een laaggelegen put waar de lucht nauwelijks wordt ververst.",
+        "Onder een open bordes waar de wind vrij doorheen kan.",
+        "In een hoge leidingbrug op een open en goed geventileerd terrein."
       ],
       "correct": [
         0
@@ -70,10 +70,10 @@
       "type": "multi",
       "prompt": "Je persoonlijke H₂S-meter alarmeert én het locatiealarm klinkt. Welke twee acties schrijft de instructie voor?",
       "options": [
-        "Met het voorgeschreven vluchtmiddel op direct de zone verlaten.",
-        "Zelf vaststellen welke installatie lekt.",
+        "Direct vertrekken met het voorgeschreven vluchtmiddel op.",
+        "Eerst de bron van het alarm vaststellen zodat je de exacte lekkage kunt doorgeven aan de controlekamer.",
         "Naar de aangewezen verzamelplaats gaan en je daar melden.",
-        "Eerst naar een collega lopen om de meterstand te vergelijken."
+        "Bij een collega navragen of diens detector ook alarm geeft."
       ],
       "correct": [
         0,
@@ -87,9 +87,9 @@
       "type": "single",
       "prompt": "Welke uitrusting is volgens de instructie verplicht in een H₂S-zone?",
       "options": [
-        "Een zuurstofmeter en een veiligheidsbril.",
-        "Een persoonlijke H₂S-detector en het voorgeschreven vluchtmiddel.",
-        "Alleen een vluchtmiddel."
+        "Een zuurstofmeter en een vluchtmiddel dat voor de zone is voorgeschreven.",
+        "Een persoonlijke H₂S-detector en het vluchtmiddel dat de werkvergunning voorschrijft.",
+        "Een vluchtmiddel en een portofoon om een vast gasalarm door te geven."
       ],
       "correct": [
         1
@@ -102,9 +102,9 @@
       "type": "single",
       "prompt": "Een medewerker zakt bij een tankopening ineens in elkaar. Je vermoedt H₂S. Wat doe je?",
       "options": [
-        "Je loopt tot vlak bij hem om te meten.",
-        "Je betreedt de zone met het vluchtmiddel om hem weg te slepen.",
-        "Je blijft uit de zone en alarmeert vanaf een veilige plek de hulpverleners."
+        "Je loopt naar de opening en kijkt op je meter voordat je hulp inschakelt.",
+        "Je zet je vluchtmiddel op en gaat de zone in om de medewerker bij de tankopening weg te halen.",
+        "Je blijft buiten de zone en alarmeert de hulpverleners."
       ],
       "correct": [
         2
@@ -118,8 +118,8 @@
       "prompt": "Kun je na een mislukte bumptest met de H₂S-meter de zone ingaan?",
       "options": [
         "Nee. Gebruik deze meter niet en meld het.",
-        "Ja, als de meter nul aangeeft.",
-        "Ja, als een collega de meter eerder vandaag aan had."
+        "Ja, als de meter na het opstarten in de buitenlucht nul aangeeft.",
+        "Ja, als de meter eerder die dag door een collega is gedragen."
       ],
       "correct": [
         0
@@ -132,9 +132,9 @@
       "type": "order",
       "prompt": "Er klinkt plotclear. Je bent in de werkzone en je persoonlijke detector alarmeert niet. Zet de stappen uit de locatie-instructie in volgorde.",
       "options": [
-        "Hervat het werk pas nadat de werkvergunning opnieuw is vrijgegeven.",
-        "Meld je op de aangewezen verzamelplaats.",
-        "Stop direct en verlaat het bedreigde gebied via de veilige route."
+        "Hervat pas na nieuwe vrijgave van de werkvergunning.",
+        "Meld je bij de aangewezen verzamelplaats.",
+        "Stop het werk en verlaat het bedreigde gebied via de veilige route."
       ],
       "correct": [
         2,
