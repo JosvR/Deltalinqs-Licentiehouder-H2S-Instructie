@@ -15,17 +15,24 @@
   ],
   "questions": [
     {
-      "type": "single",
-      "prompt": "Welke geur kan waterstofsulfide hebben?",
+      "type": "multi",
+      "prompt": "Welke eigenschappen en gevaren horen bij H₂S? Vink alle juiste uitspraken aan.",
       "options": [
-        "Een scherpe geur van chloor.",
-        "De geur van rotte eieren.",
-        "De geur van bittere amandelen."
+        "De stof zelf is brandbaar.",
+        "Het gas of de damp kan met lucht een explosief mengsel vormen.",
+        "De stof heeft een geur die mensen soms kunnen waarnemen.",
+        "De stof kan door inademing in je lichaam komen.",
+        "De stof kan bij huidcontact in relevante mate via de huid in je lichaam komen.",
+        "De stof kan diepe chemische brandwonden veroorzaken waarbij de pijn pas uren later begint.",
+        "De stof bindt aan hemoglobine en belemmert zo het zuurstoftransport in het bloed."
       ],
       "correct": [
-        1
+        0,
+        1,
+        2,
+        3
       ],
-      "feedback": "H₂S kan naar rotte eieren ruiken. Die geur biedt geen betrouwbare waarschuwing.",
+      "feedback": "H₂S is brandbaar en kan met lucht een explosief mengsel vormen. Inademing is de belangrijkste opnameweg. Je kunt soms rotte eieren ruiken, maar je reuk kan snel uitvallen. Vertrouw daarom op de voorgeschreven gasdetectie.",
       "id": 1,
       "level": "Basis"
     },
