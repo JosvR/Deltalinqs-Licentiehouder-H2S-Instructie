@@ -198,12 +198,26 @@ async function syncTrainer() {
 }
 
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const choiceText = indices => indices.map(index => letters[index]).join(' · ');
+const choiceText = (indices, type) => indices.map(index => letters[index]).join(type === 'order' ? ' → ' : ' · ');
 const typeLabel = type => ({ single: 'Kies één antwoord', multi: 'Meerdere antwoorden mogelijk', order: 'Tik de stappen in de juiste volgorde' })[type];
 
-function correctOptions(question) {
-  const correct = trainerKeys?.[question.id] ?? question.correct;
-  return question.type === 'order' ? correct?.slice(0, 1) : correct;
+function answerKey(question) {
+  return trainerKeys?.[question.id] ?? question.correct;
+}
+
+function orderDistribution(question, key) {
+  const counts = new Map();
+  for (const { answer } of question.answers) {
+    if (!answer) continue;
+    const sequence = choiceText(answer, 'order');
+    counts.set(sequence, (counts.get(sequence) ?? 0) + 1);
+  }
+  const correct = key && choiceText(key, 'order');
+  if (correct && !counts.has(correct)) counts.set(correct, 0);
+  if (!counts.size) return '<span class="quiet">Nog geen antwoorden</span>';
+  return `<div class="answer-counts">${[...counts].sort(([a], [b]) => a.localeCompare(b)).map(([sequence, count]) =>
+    `<span class="answer-count order-count ${sequence === correct ? 'correct' : ''}"><span>${sequence}</span>
+      <b>${count}×</b>${sequence === correct ? ' <span>Juist</span>' : ''}</span>`).join('')}</div>`;
 }
 
 const scorePercent = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 });
@@ -224,7 +238,7 @@ function questionOverview(data, selected, reviewing, knowledgeReady) {
       <tbody>${data.questions.map(q => {
         const checked = selected.includes(q.id);
         const active = q.id === chosenQuestion;
-        const highlights = correctOptions(q);
+        const highlights = answerKey(q);
         return `<tr class="${active ? 'active-question' : ''}">
           ${reviewing ? '' : `<td><input id="select-q-${q.id}" type="checkbox" data-select-question="${q.id}"
             aria-label="Vraag ${q.id} selecteren voor nabespreking" ${checked ? 'checked' : ''}></td>`}
@@ -232,9 +246,8 @@ function questionOverview(data, selected, reviewing, knowledgeReady) {
             ${active ? 'aria-current="true"' : ''} ${reviewing && !checked && !active ? 'disabled' : ''}>${q.id}. ${esc(q.prompt)}</button>
             <small class="quiet">${esc(q.level)}</small></th>
           <td class="answered-count">${q.answered} / ${data.learners.length}</td>
-          <td><div class="answer-counts">${q.counts.map((count, i) =>
-            `<span class="answer-count ${highlights?.includes(i) ? 'correct' : ''}" aria-label="Optie ${letters[i]}, ${count} keer gekozen${highlights?.includes(i) ? ', juist' : ''}">${letters[i]} <b>${count}</b></span>`).join('')}</div>
-            ${q.type === 'order' ? '<small class="quiet">Eerst gekozen stap</small>' : ''}</td>
+          <td>${q.type === 'order' ? `${orderDistribution(q, highlights)}<small class="quiet">Volledige volgorde</small>` : `<div class="answer-counts">${q.counts.map((count, i) =>
+            `<span class="answer-count ${highlights?.includes(i) ? 'correct' : ''}" aria-label="Optie ${letters[i]}, ${count} keer gekozen${highlights?.includes(i) ? ', juist' : ''}">${letters[i]} <b>${count}</b></span>`).join('')}</div>`}</td>
           <td>${showKnowledge ? `<span class="knowledge-count">${q.correctCount} juist · ${q.answered - q.correctCount} onjuist</span>` : ''}</td>
         </tr>`;
       }).join('')}</tbody>
@@ -256,7 +269,7 @@ function learnerOverview(data) {
           if (!choice?.answer) return '<td aria-label="Nog open">–</td>';
           const label = choice.right ? 'Juist' : 'Onjuist';
           return `<td><span class="answer-mark" role="img" aria-label="${label}">${choice.right ? '✓' : '✗'}</span>
-            ${choice.answer.map(index => letters[index]).join(q.type === 'order' ? ' → ' : ' · ')}</td>`;
+            ${choiceText(choice.answer, q.type)}</td>`;
         }).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
@@ -273,7 +286,7 @@ function paintResults(data) {
     : selected;
   const currentIndex = reviewOrder.indexOf(data.focus);
   const question = data.questions.find(q => q.id === chosenQuestion) ?? data.questions[0];
-  const highlights = correctOptions(question);
+  const highlights = answerKey(question);
   const finished = data.learners.filter(person => person.answered === quiz.total).length;
   const knowledgeReady = finished > 0 && finished === data.learners.length;
   if (!knowledgeReady) showKnowledge = false;
@@ -296,10 +309,14 @@ function paintResults(data) {
   ${learnerOverview(data)}</details>
   <section class="question-detail" aria-labelledby="shown-question">
   <h3 id="shown-question">Vraag ${question.id}. ${esc(question.prompt)}</h3>
-  <p class="quiet">${question.answered} / ${data.learners.length} beantwoord${question.type === 'order' ? ' · Verdeling van de eerste stap' : ''}${(showKnowledge || data.reveal) && question.answered ? ` · ${question.correctCount} juist · ${question.answered - question.correctCount} onjuist` : ''}</p>
-  <ul class="distribution">${question.options.map((option, i) => `<li class="${highlights?.includes(i) ? 'correct' : ''}"><span class="letter">${letters[i]}</span>
-  <span>${esc(option)}</span><strong aria-label="${question.counts[i]} keer gekozen">${question.counts[i]}</strong></li>`).join('')}</ul>
-  ${question.feedback ? `<div class="feedback"><strong>Goed antwoord: ${choiceText(question.correct)}</strong><p>${esc(question.feedback)}</p></div>` : ''}
+  <p class="quiet">${question.answered} / ${data.learners.length} beantwoord${(showKnowledge || data.reveal) && question.answered ? ` · ${question.correctCount} juist · ${question.answered - question.correctCount} onjuist` : ''}</p>
+  ${question.type === 'order' ? `<p><strong>Volledige volgorde per antwoord</strong></p>
+  ${orderDistribution(question, highlights)}
+  <ul class="distribution">${question.options.map((option, i) => `<li><span class="letter">${letters[i]}</span>
+  <span>${esc(option)}</span></li>`).join('')}</ul>` :
+    `<ul class="distribution">${question.options.map((option, i) => `<li class="${highlights?.includes(i) ? 'correct' : ''}"><span class="letter">${letters[i]}</span>
+  <span>${esc(option)}</span><strong aria-label="${question.counts[i]} keer gekozen">${question.counts[i]}</strong></li>`).join('')}</ul>`}
+  ${question.feedback ? `<div class="feedback"><strong>Goed antwoord: ${choiceText(question.correct, question.type)}</strong><p>${esc(question.feedback)}</p></div>` : ''}
   </section>`;
   if (focused && area.contains(document.getElementById(focused))) document.getElementById(focused).focus({ preventScroll: true });
 
@@ -457,9 +474,9 @@ function paintStudent() {
   if (review) {
     const yours = current.answers[question.id];
     const markup = current.correct
-      ? `<div class="feedback"><strong>Goed antwoord: ${choiceText(current.correct)}</strong><p>${esc(current.feedback)}</p></div>`
+      ? `<div class="feedback"><strong>Goed antwoord: ${choiceText(current.correct, current.type)}</strong><p>${esc(current.feedback)}</p></div>`
       : '';
-    document.querySelector('#answers').insertAdjacentHTML('beforeend', `<p class="quiet">${yours ? `Jouw antwoord: ${choiceText(yours)}` : 'Je hebt deze vraag nog niet beantwoord.'}</p>${markup}`);
+    document.querySelector('#answers').insertAdjacentHTML('beforeend', `<p class="quiet">${yours ? `Jouw antwoord: ${choiceText(yours, current.type)}` : 'Je hebt deze vraag nog niet beantwoord.'}</p>${markup}`);
     return;
   }
   listen('#reset', 'click', () => { draft = []; notice(''); paintOptions(question, false); document.querySelector('.option')?.focus(); });
