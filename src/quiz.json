@@ -24,15 +24,19 @@
         "Kan door inademing in je lichaam komen.",
         "Kan in gevaarlijke hoeveelheden via de huid worden opgenomen.",
         "Kan diepe brandwonden veroorzaken waarbij de pijn pas uren later begint.",
-        "Bindt aan hemoglobine, waardoor het bloed minder zuurstof naar de organen kan vervoeren."
+        "Bindt aan hemoglobine, waardoor het bloed minder zuurstof naar de organen kan vervoeren.",
+        "H₂S is zwaarder dan lucht.",
+        "H₂S is even zwaar als lucht.",
+        "H₂S is lichter dan lucht."
       ],
       "correct": [
         0,
         1,
         2,
-        3
+        3,
+        7
       ],
-      "feedback": "H₂S is brandbaar en kan met lucht een explosief mengsel vormen. Inademing is de belangrijkste opnameweg. Je kunt soms rotte eieren ruiken, maar je reuk kan snel uitvallen. Vertrouw daarom op de voorgeschreven gasdetectie.",
+      "feedback": "H₂S is brandbaar en kan met lucht een explosief mengsel vormen. Inademing is de belangrijkste opnameweg. Je kunt soms rotte eieren ruiken, maar je reuk kan snel uitvallen. Vertrouw daarom op de voorgeschreven gasdetectie. H₂S is zwaarder dan lucht. Bij lucht = 1 is de relatieve gasdichtheid 1,19.",
       "id": 1,
       "level": "Basis"
     },
